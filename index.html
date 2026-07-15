@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <!-- no group name required geh meh -->
+  <meta charset="UTF-8">      
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LanM-Tb — iGEM 2026 | Engineered Lanmodulin for Selective Terbium Recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <style>
+    
+    .section-alt {
+      background: #ffffff !important;
+    }
+
+    .about-card-image {
+      width: 100%;
+      height: 180px;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 60%, rgba(46, 46, 46, 0.068) 100%);
+      pointer-events: none;
+    }
+
+    .about-card-image span {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+    }
+
+    .about-card {
+      padding: 0 0 2rem 0 !important;
+      overflow: hidden;
+    }
+
+    .about-card-body {
+      padding: 0 1.75rem;
+    }
+
+    .explore-card-bg {
+      background: linear-gradient(135deg, #374151, #4b5563) !important;
+    }
+
+    .explore-card-content {
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.25) 100%) !important;
+    }
+
+    .explore-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .explore-card {
+      min-height: 220px !important;
+    }
+
+    .explore-card-content {
+      min-height: 220px !important;
+      padding: 1.75rem !important;
+    }
+
+    .parallax-section {
+      position: relative;
+      height: 300px;
+      background: linear-gradient(135deg, #1e293b, #334155, #475569);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .parallax-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+    }
+
+    .parallax-content h2 {
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .parallax-content p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.1rem;
+    }
+
+    .cta-section {
+      background: #ffffff !important;
+    }
+
+    .cta-content h2 {
+      color: var(--color-text) !important;
+    }
+
+    .cta-content p {
+      color: var(--color-text-light) !important;
+    }
+
+    .btn-outline.light {
+      border-color: #6b7280 !important;
+      color: #6b7280 !important;
+    }
+
+    .btn-outline.light:hover {
+      background: #6b7280 !important;
+      color: #fff !important;
+    }
+
+    .btn-primary {
+      background: #6b7280 !important;
+      box-shadow: 0 4px 14px rgba(107, 114, 128, 0.35) !important;
+    }
+
+    .btn-primary:hover {
+      background: #374151 !important;
+      box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4) !important;
+    }
+
+    .btn-outline {
+      border-color: #6b7280 !important;
+      color: #6b7280 !important;
+    }
+
+    .btn-outline:hover {
+      background: #6b7280 !important;
+      color: #fff !important;
+    }
+
+    .section-tag {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+    }
+
+    .stats-bar {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stats-bar::before {
+      background: linear-gradient(90deg, #1e293b, #475569, #94a3b8);
+    }
+
+    .stat-number {
+      color: #1e293b;
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #334155 60%, #475569 100%);
+    }
+
+    .about-card::before {
+      background: linear-gradient(90deg, #6b7280, #94a3b8);
+    }
+
+    .explore-card-bg {
+      background: linear-gradient(135deg, #374151, #4b5563) !important;
+    }
+
+    .highlight-box {
+      border-left-color: #6b7280;
+    }
+
+    .hero-parallax-layer {
+      will-change: transform;
+    }
+
+    .tb-glow {
+      text-shadow: 0 0 30px rgba(148, 163, 184, 0.3);
+    }
+
+    .tb-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+      color: #0f172a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stat-number[data-target="99"]::after {
+      content: '%';
+    }
+
+    section[id] {
+      scroll-margin-top: var(--nav-height);
+    }
+
+    @media (max-width: 768px) {
+      .parallax-section {
+        height: 200px;
+      }
+      .about-card-image {
+        height: 140px;
+      }
+    }
+
+    .gsap-active .scroll-reveal,
+    .gsap-active .scroll-reveal-left,
+    .gsap-active .scroll-reveal-right,
+    .gsap-active .scroll-scale,
+    .gsap-active .scroll-glow,
+    .gsap-active .card-stagger > *,
+    .gsap-active .hero-fade-scroll {
+      animation: none !important;
+    }
+    .gsap-active #scrollProgressBar,
+    .gsap-active #scrollProgressBar .bar-fill {
+      animation: none !important;
+    }
+    .gsap-active .scroll-progress-inner {
+      animation: none !important;
+    }
+
+    html.lenis {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scrollProgressBar"><div class="bar-fill"></div></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-icon">🧬</span>
+      <span class="logo-text">LanM-Tb</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="description.html" class="nav-dropdown-toggle">Project</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="description.html">Description</a></li>
+          <li><a href="design.html">Design</a></li>
+          <li><a href="engineering.html">Engineering</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </li>
+      <li><a href="parts.html">Parts</a></li>
+      <li><a href="safety.html">Safety</a></li>
+      <li><a href="human-practices.html">Human Practices</a></li>
+      <li class="nav-dropdown">
+        <a href="team.html" class="nav-dropdown-toggle">Team</a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="team.html">Members</a></li>
+          <li><a href="collaborations.html">Collaborations</a></li>
+          <li><a href="attributions.html">Attributions</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="heroSection">
+    <div class="hero-bg-shapes hero-fade-scroll">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content" id="heroContent">
+      <span class="hero-badge">iGEM 2026</span>
+      <h1 class="tb-glow">LanM-Tb</h1>
+      <p class="hero-subtitle">
+        Engineered lanmodulin variants for the selective recovery of terbium (Tb³⁺)
+        from fluorescent lamp e-waste leachate — turning waste into opportunity
+        through synthetic biology.
+      </p>
+      <div class="hero-buttons">
+        <a href="description.html" class="btn btn-primary">Explore Our Project</a>
+        <a href="design.html" class="btn btn-outline">View Design</a>
+      </div>
+    </div>
+    <div class="hero-scroll" id="heroScroll">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <section class="stats-bar scroll-reveal">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-target="99">0</span>
+          <span class="stat-label">Tb³⁺ Selectivity (%)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="3">0</span>
+          <span class="stat-label">LanM Variants</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="2">0</span>
+          <span class="stat-label">pH Working Range</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="85">0</span>
+          <span class="stat-label">Recovery Rate (%)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Our Project</span>
+        <h2>Why Terbium &amp; Lanmodulin?</h2>
+        <p class="section-desc">Recovering critical rare earth elements from e-waste using engineered proteins</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card scroll-reveal-left" style="animation-range: entry-crossing 0% entry-crossing 25%;">
+          <div class="about-card-image" style="background: linear-gradient(135deg, #f1f5f9, #e2e8f0);">
+            <span>💡</span>
+          </div>
+          <div class="about-card-body">
+            <h3>The Problem</h3>
+            <p>Terbium (Tb) is a critical rare earth element essential for green technologies — LEDs, wind turbines, and electric vehicles. Yet fluorescent lamp e-waste containing Tb is mostly landfilled. Current recovery relies on harsh solvent extraction with poor selectivity.</p>
+          </div>
+        </div>
+        <div class="about-card scroll-reveal" style="animation-range: entry-crossing 0% entry-crossing 25%;">
+          <div class="about-card-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);">
+            <span>🧬</span>
+          </div>
+          <div class="about-card-body">
+            <h3>Our Solution</h3>
+            <p>We engineered lanmodulin (LanM) — a naturally occurring rare earth-binding protein — with tryptophan sensitizers that enable selective Tb³⁺ capture and detection via luminescence. Our variants bind Tb at <strong>pH 2–3</strong> with <strong>99% selectivity</strong> over other metals.</p>
+          </div>
+        </div>
+        <div class="about-card scroll-reveal-right" style="animation-range: entry-crossing 0% entry-crossing 25%;">
+          <div class="about-card-image" style="background: linear-gradient(135deg, #cbd5e1, #94a3b8);">
+            <span>🌍</span>
+          </div>
+          <div class="about-card-body">
+            <h3>Impact</h3>
+            <p>A green, protein-based alternative to toxic solvent extraction. Our biosensor works at <strong>parts-per-billion</strong> sensitivity in real e-waste leachate, enabling a circular economy for critical rare earth elements with minimal environmental footprint.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="science">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">The Science</span>
+        <h2>How Lanmodulin Selectively Binds Terbium</h2>
+        <p class="section-desc">From protein structure to luminescent detection</p>
+      </div>
+
+      <div class="card-stagger" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; text-align:center;">
+        <div class="card scroll-glow">
+          <h3>🔬 EF-Hand Domains</h3>
+          <p>Lanmodulin features four EF-hand calcium-binding motifs that have evolved to bind lanthanides (Ln³⁺) with picomolar affinity — 100 million times tighter than calcium. Each domain coordinates Tb³⁺ via conserved glutamate/aspartate residues.</p>
+        </div>
+        <div class="card scroll-glow">
+          <h3>✨ Tryptophan Sensitization</h3>
+          <p>By engineering tryptophan residues near the binding pocket, we exploit the "antenna effect" — Trp absorbs UV light (280 nm) and transfers energy to bound Tb³⁺, which emits characteristic green luminescence at 545 nm for ultrasensitive detection.</p>
+        </div>
+        <div class="card scroll-glow">
+          <h3>🧪 Acid-Stable Binding</h3>
+          <p>Unlike conventional REE-binding proteins, LanM retains its structure and binding affinity at pH 2–3 — exactly the conditions of e-waste leachate. This allows direct Tb capture from acid-digested fluorescent lamp phosphors without pH adjustment.</p>
+        </div>
+      </div>
+
+      <div class="scroll-reveal" style="margin-top: 3rem;">
+        <h3 style="text-align:center; margin-bottom:2rem;">Performance Metrics</h3>
+        <div style="max-width: 700px; margin: 0 auto;">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+              <strong>Tb³⁺ Binding Selectivity</strong>
+              <span>&gt;99%</span>
+            </div>
+            <div style="height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden;">
+              <div class="scroll-progress-inner" style="width:99%; height:100%;"></div>
+            </div>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+              <strong>Recovery from E-Waste Leachate</strong>
+              <span>85%</span>
+            </div>
+            <div style="height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden;">
+              <div class="scroll-progress-inner" style="width:85%; height:100%;"></div>
+            </div>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+              <strong>Detection Limit</strong>
+              <span>3 ppb</span>
+            </div>
+            <div style="height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden;">
+              <div class="scroll-progress-inner" style="width:97%; height:100%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+              <strong>Reusability (cycles)</strong>
+              <span>10+</span>
+            </div>
+            <div style="height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden;">
+              <div class="scroll-progress-inner" style="width:90%; height:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="parallax-section scroll-parallax">
+    <div class="parallax-content">
+      <p>From e-waste to resource</p>
+      <h2>Turning Trash into Terbium</h2>
+    </div>
+  </div>
+
+  <section class="section explore-section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <span class="section-tag">Explore</span>
+        <h2>Discover Our Project</h2>
+        <p class="section-desc">Dive deeper into every aspect of LanM-Tb</p>
+      </div>
+      <div class="explore-grid">
+        <a href="description.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">📖</span>
+            <h3>Description</h3>
+            <p>The problem of terbium scarcity, e-waste challenges, and how engineered lanmodulin provides a green solution.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+        <a href="design.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">📐</span>
+            <h3>Design</h3>
+            <p>How we rationally designed tryptophan-sensitized LanM variants with enhanced Tb binding and luminescence.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+        <a href="engineering.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">⚙️</span>
+            <h3>Engineering</h3>
+            <p>Our iterative Design-Build-Test-Learn cycle: from gene synthesis to protein purification and characterization.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+        <a href="results.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">📊</span>
+            <h3>Results</h3>
+            <p>Binding curves, luminescence spectra, selectivity assays, and e-waste leachate recovery data.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+        <a href="safety.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">🛡️</span>
+            <h3>Safety</h3>
+            <p>Responsible handling of REEs, biosafety protocols, and environmental considerations.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+        <a href="human-practices.html" class="explore-card scroll-scale">
+          <div class="explore-card-bg"></div>
+          <div class="explore-card-content">
+            <span class="explore-icon">🤝</span>
+            <h3>Human Practices</h3>
+            <p>Engagement with e-waste recyclers, REE industry experts, and the broader community.</p>
+            <span class="explore-link">Learn more →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="parallax-section scroll-parallax">
+    <div class="parallax-content">
+      <p>Get in touch with us</p>
+      <h2>Interested in REE Recovery?</h2>
+    </div>
+  </div>
+
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-content scroll-reveal">
+        <h2>Join the Circular Economy</h2>
+        <p>Explore the full details of our project — from protein engineering to real-world e-waste recovery.</p>
+        <div class="cta-buttons">
+          <a href="description.html" class="btn btn-primary btn-lg">Read Our Story</a>
+          <a href="team.html" class="btn btn-outline btn-lg light">Meet the Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🧬 LanM-Tb</span>
+          <p>Engineered lanmodulin variants for selective terbium </p>
+          <p>recovery from fluorescent lamp e-waste leachate.</p>
+        </div>     
+        <div class="footer-links-col">
+          <h4>Project</h4>
+          <a href="description.html">Description</a>
+          <a href="design.html">Design</a>
+          <a href="engineering.html">Engineering</a>
+          <a href="results.html">Results</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>Team</h4>
+          <a href="team.html">Members</a>
+          <a href="collaborations.html">Collaborations</a>
+          <a href="attributions.html">Attributions</a>
+          <a href="safety.html">Safety</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>More</h4>
+          <a href="parts.html">Parts</a>
+          <a href="human-practices.html">Human Practices</a>
+        </div>
+      </div>
+
+      <div class="footer-sponsors">
+        <h4>Sponsored by</h4>
+        <div class="footer-sponsors-logos">
+          <a href="https://igem.org" target="_blank" rel="noopener" title="iGEM">
+            <img src="assets/images/igem-logo.svg" alt="iGEM Logo">
+          </a>
+          <a href="https://www.npl.edu.hk" target="_blank" rel="noopener" title="Po Leung Kuk Ngan Po Ling College">
+            <img src="assets/images/school-logo.png" alt="Po Leung Kuk Ngan Po Ling College">
+          </a>
+          <a href="https://www.twistbioscience.com" target="_blank" rel="noopener" title="Twist Bioscience">
+            <img src="assets/images/twist-bioscience.png" alt="Twist Bioscience Logo">
+          </a>
+          <a href="https://www.idtdna.com" target="_blank" rel="noopener" title="Integrated DNA Technologies">
+            <img src="assets/images/idt-logo.svg" alt="Integrated DNA Technologies Logo">
+          </a>
+        </div>
+      </div>
+<!-- no claude? -->
+      <div class="footer-bottom">
+        <p>© 2026 iGEM Team LanM-Tb. All rights reserved.</p>
+        <p>Contact: <a href="mailto:lanmtb@example.com">lanmtb@example.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="js/main.js"></script>
+  <script>
+
+  (function() {
+    'use strict';
+
+    var tries = 0;
+    function waitForLibs() {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof Lenis !== 'undefined') {
+        init();
+      } else if (tries < 100) {
+        tries++;
+        setTimeout(waitForLibs, 100);
+      }
+    }
+    waitForLibs();
+
+    function init() {
+      document.documentElement.classList.add('gsap-active');
+
+      var lenis = new Lenis({
+        duration: 1.15,
+        easing: function(t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: false,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+
+      var heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTL
+        .from('.hero-badge',            { opacity: 0, y: 30,   duration: 0.8  })
+        .from('.hero h1',               { opacity: 0, y: 50,   duration: 1.0  }, '-=0.4')
+        .from('.hero-subtitle',         { opacity: 0, y: 40,   duration: 0.9  }, '-=0.5')
+        .from('.hero-buttons',          { opacity: 0, y: 30,   duration: 0.7  }, '-=0.4')
+        .from('.hero-scroll',           { opacity: 0,          duration: 0.6  }, '-=0.2')
+        .from('.navbar',                { y: -80,              duration: 0.8  }, '-=0.6');
+
+      gsap.to('.hero-bg-shapes', {
+        y: -60, scale: 1.05, opacity: 0.15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#heroSection',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      });
+
+      gsap.to('#heroContent', {
+        y: -50, scale: 0.95, opacity: 0.35,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#heroSection',
+          start: 'top top',
+          end: 'bottom 30%',
+          scrub: 1.2,
+        },
+      });
+
+      gsap.to('.hero-scroll', {
+        opacity: 0,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#heroSection',
+          start: 'top -20%',
+          end: 'top -60%',
+          scrub: 0.8,
+        },
+      });
+
+      gsap.to('#scrollProgressBar .bar-fill', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: 'body',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.3,
+        },
+      });
+
+      ScrollTrigger.create({
+        trigger: '.stats-bar',
+        start: 'top 75%',
+        once: true,
+        onEnter: function() {
+          document.querySelectorAll('.stat-number').forEach(function(el) {
+            var target = parseFloat(el.getAttribute('data-target')) || 0;
+            var suffix = el.getAttribute('data-suffix') || '';
+            // Check if CSS ::after provides a suffix (e.g., %)
+            var hasPseudo = window.getComputedStyle(el, '::after').content !== 'none';
+            var obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 2,
+              ease: 'power3.out',
+              onUpdate: function() {
+                el.textContent = Math.round(obj.val) + (hasPseudo ? '' : suffix);
+              },
+              onComplete: function() {
+                el.textContent = target + (hasPseudo ? '' : suffix);
+              },
+            });
+          });
+        },
+      });
+
+      gsap.utils.toArray('.scroll-reveal').forEach(function(el) {
+        gsap.from(el, {
+          y: 60, opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.scroll-reveal-left').forEach(function(el) {
+        gsap.from(el, {
+          x: -80, opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.scroll-reveal-right').forEach(function(el) {
+        gsap.from(el, {
+          x: 80, opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.scroll-glow').forEach(function(el) {
+        gsap.from(el, {
+          y: 50, opacity: 0, scale: 0.95,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // -- entrance animations play once, no scroll lag --//
+      gsap.utils.toArray('.card-stagger > *').forEach(function(el) {
+        gsap.from(el, {
+          y: 40, opacity: 0, scale: 0.95,
+          duration: 0.7,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.scroll-progress-inner').forEach(function(bar) {
+        gsap.from(bar, {
+          scaleX: 0,
+          transformOrigin: 'left',
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: bar,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.scroll-scale').forEach(function(el) {
+        gsap.from(el, {
+          scale: 0.8, opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // Parallax sections: minimal fade-in (keep visible, just add subtle entrance)
+      gsap.utils.toArray('.scroll-parallax').forEach(function(section) {
+        var content = section.querySelector('.parallax-content');
+        // Set initial state: fully visible from the start
+        gsap.set(content, { opacity: 1, y: 0 });
+        // Animate only if not already in view
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top bottom',
+          once: true,
+          onEnter: function() {
+            gsap.from(content, {
+              y: 30, opacity: 0.6,
+              duration: 0.7,
+              ease: 'power2.out',
+              clearProps: 'transform',
+            });
+          },
+        });
+      });
+
+      // CTA section: no hidden state, just subtle entrance
+      (function() {
+        var cta = document.querySelector('.cta-content');
+        if (cta) {
+          gsap.set(cta, { opacity: 1, y: 0 });
+          ScrollTrigger.create({
+            trigger: cta,
+            start: 'top bottom',
+            once: true,
+            onEnter: function() {
+              gsap.from(cta, {
+                y: 40, opacity: 0.5,
+                duration: 0.7,
+                ease: 'power2.out',
+                clearProps: 'transform',
+              });
+            },
+          });
+        }
+      })();
+
+      var lastScroll = 0;
+      var scrollProgressBar = document.getElementById('scrollProgressBar');
+      lenis.on('scroll', function(e) {
+        var navbar = document.querySelector('.navbar');
+        var scrollY = e.animatedScroll || e.targetScroll || 0;
+
+        // Shadow
+        if (scrollY > 20) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+
+        // Hide on scroll down, show on scroll up
+        if (scrollY > 100) {
+          var targetY = scrollY > lastScroll ? -80 : 0;
+          gsap.to(navbar, {
+            y: targetY,
+            duration: 0.4,
+            ease: 'power2.out',
+            overwrite: 'auto',
+          });
+          if (scrollProgressBar) {
+            gsap.to(scrollProgressBar, {
+              y: targetY,
+              duration: 0.4,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+          }
+        } else {
+          gsap.to(navbar, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+          if (scrollProgressBar) {
+            gsap.to(scrollProgressBar, { y: 0, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+          }
+        }
+        lastScroll = scrollY;
+      });
+
+      var backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        backToTop.addEventListener('click', function(e) {
+          e.preventDefault();
+          lenis.scrollTo(0, {
+            duration: 1.5,
+            easing: function(t) { return 1 - Math.pow(1 - t, 3); },
+          });
+        });
+      }
+
+      document.querySelectorAll('.explore-card').forEach(function(card) {
+        var bg = card.querySelector('.explore-card-bg');
+        var link = card.querySelector('.explore-link');
+        card.addEventListener('mouseenter', function() {
+          gsap.to(bg,  { scale: 1.08, duration: 0.6, ease: 'power2.out' });
+          gsap.to(link, { x: 6, duration: 0.4, ease: 'power2.out' });
+        });
+        card.addEventListener('mouseleave', function() {
+          gsap.to(bg,  { scale: 1, duration: 0.6, ease: 'power2.out' });
+          gsap.to(link, { x: 0, duration: 0.4, ease: 'power2.out' });
+        });
+      });
+
+      ScrollTrigger.addEventListener('refreshInit', function() { lenis.resize(); });
+      ScrollTrigger.refresh();
+    }
+
+  })();
+  </script>
+
+  <script>
+    (function() {
+      'use strict';
+
+      var canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+
+      var W, H;
+      var scrollRatio = 0;
+      var time = 0;
+      var proteins = [];
+      var ions = [];
+
+      function resize() {
+        var hero = document.getElementById('heroSection');
+        if (!hero) return;
+        W = canvas.width = hero.offsetWidth;
+        H = canvas.height = hero.offsetHeight;
+        initScene();
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      function initScene() {
+        proteins = [];
+        for (var i = 0; i < 8; i++) proteins.push(createProtein());
+        ions = [];
+        for (var i = 0; i < 60; i++) ions.push(createIon());
+      }
+
+      function createProtein() {
+        var n = 5 + Math.floor(Math.random() * 3);
+        var segs = [];
+        var x = 0, y = 0;
+        for (var i = 0; i < n; i++) {
+          x += rand(-40, 40);
+          y += rand(-25, 35) + 20;
+          segs.push({ x: x, y: y });
+        }
+        var pockets = [];
+        for (var i = 0; i < 3; i++) {
+          var idx = Math.floor(rand(1, n - 1));
+          pockets.push({
+            x: segs[idx].x + rand(-10, 10),
+            y: segs[idx].y + rand(-10, 10),
+            r: rand(12, 20),
+            occupied: false
+          });
+        }
+        return {
+          x: rand(0, W), y: rand(0, H),
+          s: rand(0.5, 1.0),
+          rot: rand(0, Math.PI * 2),
+          rotV: rand(-0.004, 0.004),
+          dx: rand(-0.15, 0.15),
+          dy: rand(-0.15, 0.15),
+          segs: segs,
+          pockets: pockets,
+          hue: rand(200, 240),  // blue-gray hues for LanM
+          alpha: rand(0.12, 0.28)
+        };
+      }
+
+      function createIon() {
+        return {
+          x: rand(0, W), y: rand(0, H),
+          vx: rand(-0.3, 0.3), vy: rand(-0.3, 0.3),
+          size: rand(2, 5),
+          phase: rand(0, Math.PI * 2),
+          glowPhase: rand(0, Math.PI * 2),
+          state: 'free',
+          target: null,
+          progress: 0,
+          bindPhase: rand(0, Math.PI * 2)
+        };
+      }
+
+      function drawProtein(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(p.s, p.s);
+
+        var segs = p.segs;
+
+        ctx.beginPath();
+        ctx.moveTo(segs[0].x, segs[0].y);
+        for (var i = 1; i < segs.length; i++) {
+          var prev = segs[i - 1];
+          var cur  = segs[i];
+          var cpx  = (prev.x + cur.x) / 2;
+          var cpy  = (prev.y + cur.y) / 2 - 12 * Math.sin(i * 1.7);
+          ctx.quadraticCurveTo(cpx, cpy, cur.x, cur.y);
+        }
+        ctx.save();
+        ctx.shadowColor = 'hsla(' + p.hue + ', 70%, 50%, 0.25)';
+        ctx.shadowBlur = 30;
+        ctx.strokeStyle = 'hsla(' + p.hue + ', 70%, 50%, ' + p.alpha + ')';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.moveTo(segs[0].x, segs[0].y);
+        for (var i = 1; i < segs.length; i++) {
+          prev = segs[i - 1];
+          cur  = segs[i];
+          cpx  = (prev.x + cur.x) / 2;
+          cpy  = (prev.y + cur.y) / 2 - 12 * Math.sin(i * 1.7);
+          ctx.quadraticCurveTo(cpx, cpy, cur.x, cur.y);
+        }
+        ctx.strokeStyle = 'hsla(' + p.hue + ', 60%, 70%, ' + (p.alpha * 1.3) + ')';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        for (var i = 1; i < segs.length - 1; i++) {
+          var s = segs[i];
+          var angle = Math.sin(i * 2.3) * 0.8;
+          var len = 20 + Math.sin(i * 0.7) * 8;
+          var lx = s.x + Math.cos(angle) * len;
+          var ly = s.y + Math.sin(angle) * len - 8;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.quadraticCurveTo(
+            (s.x + lx) / 2 + 6, (s.y + ly) / 2 - 10,
+            lx, ly
+          );
+          ctx.strokeStyle = 'hsla(' + p.hue + ', 60%, 65%, ' + (p.alpha * 0.55) + ')';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(lx + 2, ly + 2, 3, 0, Math.PI * 2);
+          ctx.fillStyle = 'hsla(280, 60%, 70%, ' + (p.alpha * 0.5) + ')';
+          ctx.fill();
+        }
+
+        for (var i = 0; i < p.pockets.length; i++) {
+          var pk = p.pockets[i];
+          var grad = ctx.createRadialGradient(pk.x, pk.y, 0, pk.x + 2, pk.y + 2, pk.r);
+          grad.addColorStop(0, 'hsla(' + p.hue + ', 50%, 40%, 0.25)');
+          grad.addColorStop(1, 'hsla(' + p.hue + ', 50%, 50%, 0)');
+          ctx.beginPath();
+          ctx.arc(pk.x, pk.y, pk.r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pk.x, pk.y, pk.r * 0.6, 0, Math.PI * 2);
+          ctx.strokeStyle = 'hsla(' + p.hue + ', 60%, 65%, 0.12)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawIon(ion) {
+        var pulse = 0.55 + 0.45 * Math.sin(time * 0.025 + ion.glowPhase);
+        var sz = ion.size;
+        if (ion.state === 'bound')   sz *= 1.6;
+        if (ion.state === 'approach') sz *= 1.2;
+
+        var glowR = sz * 5 * pulse;
+
+        var grad = ctx.createRadialGradient(ion.x, ion.y, 0, ion.x, ion.y, glowR);
+        grad.addColorStop(0, 'rgba(148, 163, 184, ' + (0.35 * pulse) + ')');
+        grad.addColorStop(0.25, 'rgba(148, 163, 184, ' + (0.15 * pulse) + ')');
+        grad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+        ctx.beginPath();
+        ctx.arc(ion.x, ion.y, glowR, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        var coreR = sz * 2.5;
+        var coreGrad = ctx.createRadialGradient(
+          ion.x - sz * 0.3, ion.y - sz * 0.3, 0,
+          ion.x, ion.y, coreR
+        );
+        coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        coreGrad.addColorStop(0.15, 'rgba(203, 213, 225, 0.8)');
+        coreGrad.addColorStop(0.5, 'rgba(148, 163, 184, 0.4)');
+        coreGrad.addColorStop(1, 'rgba(148, 163, 184, 0)');
+        ctx.beginPath();
+        ctx.arc(ion.x, ion.y, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = coreGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ion.x, ion.y, sz * 0.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fill();
+      }
+
+      function pocketWorldPos(p, idx) {
+        var pk = p.pockets[idx];
+        var cos = Math.cos(p.rot), sin = Math.sin(p.rot);
+        return {
+          x: p.x + (pk.x * cos - pk.y * sin) * p.s,
+          y: p.y + (pk.x * sin + pk.y * cos) * p.s
+        };
+      }
+
+      function updateIons() {
+        var bindingThreshold = 0.10;
+
+        for (var i = 0; i < ions.length; i++) {
+          var ion = ions[i];
+
+          if (ion.state === 'free') {
+            ion.vx += rand(-0.025, 0.025);
+            ion.vy += rand(-0.025, 0.025);
+            ion.vy += scrollRatio * 0.035;
+
+            var maxV = 0.5 + scrollRatio * 0.4;
+            var spd = Math.sqrt(ion.vx * ion.vx + ion.vy * ion.vy);
+            if (spd > maxV) {
+              ion.vx = (ion.vx / spd) * maxV;
+              ion.vy = (ion.vy / spd) * maxV;
+            }
+
+            ion.x += ion.vx;
+            ion.y += ion.vy;
+
+            // wrap
+            if (ion.x < -60) ion.x = W + 60;
+            if (ion.x > W + 60) ion.x = -60;
+            if (ion.y < -60) ion.y = H + 60;
+            if (ion.y > H + 60) ion.y = -60;
+
+            if (scrollRatio > bindingThreshold && Math.random() < 0.003) {
+              var bestD = Infinity, bestP = null, bestIdx = -1;
+              for (var j = 0; j < proteins.length; j++) {
+                for (var k = 0; k < proteins[j].pockets.length; k++) {
+                  if (proteins[j].pockets[k].occupied) continue;
+                  var wp = pocketWorldPos(proteins[j], k);
+                  var dx = ion.x - wp.x;
+                  var dy = ion.y - wp.y;
+                  var d = dx * dx + dy * dy;
+                  if (d < bestD) { bestD = d; bestP = proteins[j]; bestIdx = k; }
+                }
+              }
+              if (bestP && bestD < 10000) {
+                ion.state = 'approach';
+                ion.target = { protein: bestP, pocketIdx: bestIdx };
+                ion.progress = 0;
+              }
+            }
+          }
+
+          else if (ion.state === 'approach') {
+            var tgt = ion.target;
+            var wp = pocketWorldPos(tgt.protein, tgt.pocketIdx);
+            ion.progress += 0.015;
+            var p = clamp(ion.progress, 0, 1);
+            var ep = 1 - Math.pow(1 - p, 3);
+
+            ion.x = lerp(ion.x, wp.x, ep * 0.08);
+            ion.y = lerp(ion.y, wp.y, ep * 0.08);
+
+            var dx = ion.x - wp.x;
+            var dy = ion.y - wp.y;
+            if (dx * dx + dy * dy < 60) {
+              ion.state = 'bound';
+              tgt.protein.pockets[tgt.pocketIdx].occupied = true;
+              ion.x = wp.x;
+              ion.y = wp.y;
+            }
+          }
+
+          else if (ion.state === 'bound') {
+            var tgt = ion.target;
+            var wp = pocketWorldPos(tgt.protein, tgt.pocketIdx);
+            ion.x = lerp(ion.x, wp.x, 0.05);
+            ion.y = lerp(ion.y, wp.y, 0.05);
+          }
+        }
+      }
+
+      function updateProteins() {
+        for (var i = 0; i < proteins.length; i++) {
+          var p = proteins[i];
+          p.rot += p.rotV;
+          p.x += p.dx + scrollRatio * 0.04;
+          p.y += p.dy + scrollRatio * 0.06;
+          if (p.x < -250) p.x = W + 250;
+          if (p.x > W + 250) p.x = -250;
+          if (p.y < -250) p.y = H + 250;
+          if (p.y > H + 250) p.y = -250;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function() {
+        if (!scrollTicking) {
+          requestAnimationFrame(function() {
+            var hero = document.getElementById('heroSection');
+            if (hero) {
+              var rect = hero.getBoundingClientRect();
+              var h = hero.offsetHeight;
+              var scrolled = -rect.top;
+              scrollRatio = clamp(scrolled / h, 0, 1);
+            }
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      });
+
+      function animate() {
+        time++;
+        ctx.clearRect(0, 0, W, H);
+
+        var paraY = scrollRatio * 30;
+
+        ctx.save();
+        ctx.translate(0, paraY * 0.25);
+        updateProteins();
+        for (var i = 0; i < proteins.length; i++) {
+          drawProtein(proteins[i]);
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(0, paraY * 0.6);
+        updateIons();
+        for (var i = 0; i < ions.length; i++) {
+          drawIon(ions[i]);
+        }
+        ctx.restore();
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      animate();
+
+    })();
+  </script>
+</body>
+</html>
+
+<!-- while page is like idk minimized, cards can't be pulled out, no idea how can fix or just simply change size of the whole layout i guess -->
